@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Dashboard</title>
+</head>
+<body>
+
+<h1>Bem-vindo, {{ session['user'] }}</h1>
+
+<a href="/logout">Sair</a>
+ 
+<h2>Registrar Falta</h2>
+
+<form method="POST">
+    <input type="text" name="aluno" placeholder="Nome do aluno" required>
+
+    <input type="date" name="data">
+    <input type="time" name="hora">
+
+    <button type="submit">Registrar Falta</button>
+</form>
+
+<h2>Buscar aluno</h2>
+
+<form method="GET">
+    <input type="text" name="busca" placeholder="Buscar aluno">
+    <button type="submit">Buscar</button>
+</form>
+
+<h2>Faltas registradas</h2>
+
+<ul>
+    {% for falta in faltas %}
+        <li>
+            {{ falta[1] }} - {{ falta[2] }}
+            <a href="/deletar/{{ falta[0] }}">❌</a>
+        </li>
+    {% endfor %}
+</ul>
+
+
+
+
+</body>
+</html>
